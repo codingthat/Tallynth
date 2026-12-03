@@ -60,6 +60,7 @@ export async function openDatabase({ dataDir } = {}) {
       },
     });
     await db.waitReady;
+    console.info((await db.query('select version();')).rows[0]);
     await db.exec(transactionsTableSql);
     await db.exec(settingsTableSql);
     await db.exec(forecastFunctionSql);
@@ -132,7 +133,7 @@ export async function openDatabase({ dataDir } = {}) {
         return changeThenFetchAll(deleteSql, [input.name, input.at]);
       },
       async setSettings(input) {
-        return input === null ? 
+        return input === null ?
           changeThenFetchAll(resetSettingsSql, [], true)
           : changeThenFetchAll(setSettingsSql, [input.from, input.amount, input.to], true);
       },
