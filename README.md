@@ -12,7 +12,7 @@ Keyboard editing, CSV import, and portable dataset files.
 
 ## Why this way?
 
-Years back, I had whipped up [some PostgreSQL views and functions](https://gist.github.com/codingthat/7b1e29ddfb878696468eca177dff01b4?permalink_comment_id=2182147#gistcomment-2182147) with the similar goal of knowing how much financial runway I had left.  Since those were the days when it was still reasonably easy to run pgAdminIII, whose classic spreadsheet-like UI [I still miss](https://softwarerecs.stackexchange.com/q/91479/93009), I hadn't seen a need to build my own UI.
+Years back, I had whipped up [some PostgreSQL views and functions](https://gist.github.com/codingthat/7b1e29ddfb878696468eca177dff01b4/38df54eb33a79f13ea800beb5ab7d1017946e927#gistcomment-2182147) with the similar goal of knowing how much financial runway I had left.  Since those were the days when it was still reasonably easy to run pgAdminIII, whose classic spreadsheet-like UI [I still miss](https://softwarerecs.stackexchange.com/q/91479/93009), I hadn't seen a need to build my own UI.
 
 The SQL rotted in the intervening years, as you can see at in the gist history.  But even with it revised and working again a couple years ago, it didn't support non-monthly recurrences, which I now needed.  So I rewrote the SQL to be even simpler, yet support a wider variety of PostgreSQL `interval` values.
 
